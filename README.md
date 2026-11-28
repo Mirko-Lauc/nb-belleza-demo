@@ -1,3 +1,6 @@
-# Demo web · NB Belleza
+# NB Belleza
 
-Demo de diseño de Mirko Sistemas (plan Negocio, 5 secciones) con los bloques opcionales de Agendame y GetLoyaltyCore. Fotos de ejemplo.
+Web de NB Belleza, estética y cursos en San Martín (zona Tribunales).
+Hecha por Mirko Sistemas.
+
+La demo anterior quedó en la rama `demo-anterior`.

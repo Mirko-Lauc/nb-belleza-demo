@@ -1,186 +1,375 @@
 <!doctype html>
-<html lang="es-AR">
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NB Belleza · Estética y cursos en San Martín</title>
-  <meta name="description" content="Centro de estética en San Martín, Buenos Aires: tratamientos faciales y corporales, uñas, pestañas, cejas y pies. Cursos y talleres de estética. Reservá tu turno.">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#A8396A">
-  <link rel="icon" href="img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NB Belleza · Estética y cursos en San Martín</title>
+<meta name="description" content="Centro de estética y cursos en San Martín, zona Tribunales. Plasma rico en plaquetas, Liposonix, depilación láser, uñas, pestañas, cejas y podología, con profesionales de la estética y la salud.">
+<meta name="theme-color" content="#F7F0EB">
+<meta property="og:title" content="NB Belleza · Estética con título y calidez">
+<meta property="og:description" content="Estética y cursos en San Martín, zona Tribunales. Reservá tu turno online.">
+<meta property="og:image" content="img/norma-retrato.webp">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BeautySalon","name":"NB Belleza","description":"Estética y cursos","telephone":"+54 9 11 2796-2010","email":"nbestetica9@gmail.com","address":{"@type":"PostalAddress","addressLocality":"San Martín","addressRegion":"Buenos Aires","addressCountry":"AR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday"],"opens":"09:00","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}],"sameAs":["https://www.instagram.com/nbbelleza/"]}
+</script>
 </head>
 <body>
-  <a class="skip" href="#turnos">Saltar a turnos</a>
+<a class="skip" href="#tratamientos">Saltar a los tratamientos</a>
 
-  <header class="header" id="top">
-    <div class="wrap header__in">
-      <a class="brand" href="#top" aria-label="NB Belleza, inicio">
-        <img src="img/logo-nb.png" alt="" width="48" height="48">
-        <span>NB Belleza</span>
-      </a>
-      <nav class="nav" id="nav" aria-label="Principal">
-        <a href="#servicios">Tratamientos</a>
-        <a href="#cursos">Cursos</a>
-        <a href="#turnos">Turnos</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-      <a class="btn btn--primary btn--sm header__cta js-wa" data-msg="Hola! Quería reservar un turno en NB Belleza.">Reservar turno</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+<header class="bar" id="top">
+  <a class="brand" href="#top" aria-label="NB Belleza, inicio">
+    <img src="img/logo-nb.webp" alt="" width="48" height="48">
+    <span>NB belleza</span>
+  </a>
+  <nav class="bar__links" aria-label="Secciones">
+    <a href="#tratamientos">Tratamientos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#cursos">Cursos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn btn--small" href="#turnos" data-book>Reservar</a>
+</header>
+
+<main>
+
+  <!-- PORTADA -->
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="hero__text">
+      <h1 id="hero-t">Estética con título<br> y calidez</h1>
+      <p class="hero__lead">Centro de estética y cursos en San Martín, zona Tribunales. Faciales, corporales, depilación, uñas y podología, a cargo de profesionales de la estética y la salud.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#turnos" data-book>Reservar turno</a>
+        <a class="link" href="#tratamientos">Ver tratamientos</a>
+      </div>
+      <p class="status" data-status><span class="status__dot" aria-hidden="true"></span><span data-status-text>Lunes y miércoles de 9 a 16 h · martes, jueves, viernes y sábados de 9 a 19 h</span></p>
     </div>
-  </header>
+    <div class="hero__disc" aria-hidden="true"></div>
+    <figure class="hero__photo shutter">
+      <img src="img/norma-retrato.webp" alt="Norma Beatriz Moran, cosmiatra y directora de NB Belleza, con guantes rosas y tres esmaltes" width="1121" height="1403" fetchpriority="high">
+    </figure>
+  </section>
 
-  <main>
-    <!-- 1. PORTADA -->
-    <section class="hero">
-      <div class="wrap hero__in">
-        <div class="hero__txt">
-          <p class="eyebrow">Centro de estética · San Martín</p>
-          <h1>Belleza local, <em>cuidado de verdad</em></h1>
-          <p class="lead">Tratamientos faciales y corporales, uñas, pestañas y cejas. Y si querés aprender, también te enseñamos en nuestros cursos y talleres.</p>
-          <div class="hero__cta">
-            <a class="btn btn--primary js-wa" data-msg="Hola! Quería reservar un turno en NB Belleza.">Reservar por WhatsApp</a>
-            <a class="btn btn--ghost" href="#servicios">Ver tratamientos</a>
-          </div>
-          <p class="hero__note"><span class="dot"></span>Nuevo: Liposonix, tecnología para definir tu silueta</p>
-          <ul class="trust"><li><span data-ic="zap"></span>Tecnología Liposonix</li><li><span data-ic="cap"></span>Cursos y talleres</li><li><span data-ic="chat"></span>Turnos por WhatsApp</li></ul>
-        </div>
-        <div class="hero__media">
-          <div class="blob"><img src="img/hero.jpg" alt="Clienta con máscara facial rosa en el gabinete" width="750" height="1000"></div>
-          <img class="hero__logo" src="img/logo-nb.png" alt="Logo de NB Belleza, estética y cursos" width="150" height="150">
-          <p class="hero__script">estética &amp; cursos</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. TRATAMIENTOS -->
-    <section class="section" id="servicios">
-      <div class="wrap">
-        <div class="head">
-          <p class="eyebrow">Tratamientos</p>
-          <h2>Para tu rostro, tu cuerpo y tu mirada</h2>
-        </div>
-        <div class="services" id="services"></div>
-      </div>
-    </section>
-
-    <!-- 3. CURSOS -->
-    <section class="section section--pink" id="cursos">
-      <div class="wrap about">
-        <div class="about__media">
-          <img src="img/cursos.jpg" alt="Profesora enseñando técnicas de belleza a una alumna" loading="lazy" width="562" height="1000">
-          <img class="about__b" src="img/gabinete.jpg" alt="Gabinete de estética" loading="lazy" width="1000" height="667">
-        </div>
-        <div class="about__txt">
-          <p class="eyebrow">Cursos y talleres</p>
-          <h2>Aprendé y convertí tu pasión en <span class="script">tu profesión</span></h2>
-          <p>Talleres prácticos, en grupos chicos, para que salgas sabiendo hacerlo. Te llevás los materiales y el certificado.</p>
-          <ul class="courses" id="courses"></ul>
-          <a class="btn btn--primary js-wa" data-msg="Hola! Quería info sobre los próximos cursos y talleres.">Quiero info de los cursos</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. TURNOS -->
-    <section class="section" id="turnos">
-      <div class="wrap">
-        <div class="head">
-          <p class="eyebrow">Turnos</p>
-          <h2>Reservá tu turno</h2>
-          <p>Elegí el tratamiento y te respondemos por WhatsApp con los horarios disponibles.</p>
-        </div>
-
-        <ol class="howto"><li><b>1</b>Elegí el tratamiento</li><li><b>2</b>Dejá tu nombre</li><li><b>3</b>Te respondemos con horarios</li></ol>
-
-        <div class="book">
-          <form class="book__card" id="bookForm" novalidate>
-            <span class="pill pill--in">Incluido</span>
-            <h3>Pedí tu turno por WhatsApp</h3>
-            <div class="field">
-              <span>¿Qué te querés hacer?</span>
-              <div class="chips" id="chips"></div>
-            </div>
-            <div class="row2">
-              <label class="field"><span>Tu nombre</span><input id="bName" autocomplete="name" placeholder="Ej.: Sofía"></label>
-              <label class="field"><span>¿Qué día te queda mejor?</span>
-                <select id="bDay"><option>Cualquier día</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select>
-              </label>
-            </div>
-            <p class="form-error" id="bError" role="alert" hidden></p>
-            <button class="btn btn--primary btn--block" type="submit">Enviar pedido por WhatsApp</button>
-          </form>
-
-          <!-- OPCIONAL: AGENDAME -->
-          <div class="addon addon--agenda">
-            <span class="pill">Se puede sumar · Agendame</span>
-            <h3>O reservá online, sin esperar respuesta</h3>
-            <p>Con <b>Agendame</b>, tus clientas eligen día y horario solas, a cualquier hora. Les llega un recordatorio por WhatsApp y podés cobrar seña por Mercado Pago.</p>
-            <div class="mini-cal" aria-hidden="true">
-              <div class="mini-cal__days"><b>Lun 1</b><b class="on">Mar 2</b><b>Mié 3</b><b>Jue 4</b></div>
-              <div class="mini-cal__slots"><i>9:00</i><i class="off">10:00</i><i class="on">11:00</i><i>15:00</i><i class="off">16:00</i><i>17:00</i></div>
-              <div class="mini-cal__ok"><span data-ic="check"></span>Turno confirmado · te recordamos 24 h antes</div>
-            </div>
-            <a class="link-arrow" href="https://demo.agendameturnos.com" target="_blank" rel="noopener">Probar cómo reserva una clienta</a>
-          </div>
-        </div>
-
-        <!-- OPCIONAL: GETLOYALTYCORE -->
-        <div class="loyal">
-          <div class="loyal__txt">
-            <span class="pill pill--light">Se puede sumar · GetLoyaltyCore</span>
-            <h3>Tarjeta de sellos NB Belleza</h3>
-            <p>Cada visita suma un sello en el celular. Al completar la tarjeta, tu clienta se lleva un premio. Y si deja de venir, le llega un mensaje para que vuelva.</p>
-            <a class="link-arrow link-arrow--light" href="https://getloyaltycore.com" target="_blank" rel="noopener">Ver cómo funciona</a>
-          </div>
-          <div class="stampcard" aria-label="Ejemplo de tarjeta de sellos: 7 de 10">
-            <div class="stampcard__head"><img src="img/logo-nb.png" alt="" width="40" height="40"><div><b>NB Belleza</b><small>Sofía · 7 de 10 sellos</small></div></div>
-            <div class="stamps" id="stamps"></div>
-            <p class="stampcard__prize"><span data-ic="gift"></span>Al completar: <b>limpieza facial de regalo</b></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CONTACTO -->
-    <section class="section section--pink" id="contacto">
-      <div class="wrap contact">
-        <div class="contact__txt">
-          <p class="eyebrow">Contacto</p>
-          <h2>Te esperamos en NB Belleza</h2>
-          <ul class="info">
-            <li><span class="ico" data-i="pin"></span><div><b>Dónde estamos</b>San Martín, Buenos Aires</div></li>
-            <li><span class="ico" data-i="wa"></span><div><b>Turnos por WhatsApp</b>11 2796-2010</div></li>
-            <li><span class="ico" data-i="ig"></span><div><b>Instagram</b><a href="https://www.instagram.com/nbbelleza/" target="_blank" rel="noopener">@nbbelleza</a></div></li>
+  <!-- PROMOS -->
+  <section class="promos" id="promos" aria-labelledby="promos-t">
+    <div class="promos__head reveal">
+      <h2 id="promos-t">Promos de verano</h2>
+      <p>Dos propuestas para llegar al verano como querés. Válidas toda la temporada.</p>
+    </div>
+    <div class="coupons">
+      <article class="coupon reveal">
+        <div class="coupon__main">
+          <h3>Liposonix 18D</h3>
+          <p>Reducción de centímetros en una sola sesión, sin cirugía ni tiempo de recuperación. La evaluación es sin cargo.</p>
+          <ul class="coupon__list">
+            <li><span>Abdomen y flancos</span><b>$50.000</b></li>
+            <li><span>Piernas: abductor, subglúteo y pantalón de montar</span><b>$70.000</b></li>
+            <li><span>Cuerpo completo</span><b>$100.000</b></li>
           </ul>
-          <div class="hero__cta">
-            <a class="btn btn--primary js-wa" data-msg="Hola! Quería hacer una consulta.">Escribinos</a>
-            <a class="btn btn--ghost" href="https://www.instagram.com/nbbelleza/" target="_blank" rel="noopener">Ver nuestros trabajos</a>
-          </div>
         </div>
-        <div class="map">
-          <iframe title="Mapa de San Martín, Buenos Aires" loading="lazy" src="https://www.google.com/maps?q=San+Mart%C3%ADn,+Buenos+Aires&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="coupon__stub">
+          <img src="img/liposonix.webp" alt="Equipo Liposonix 18D del gabinete de NB Belleza" width="394" height="655" loading="lazy">
+          <a class="btn btn--light" href="#" data-wa="Hola NB, quiero la evaluación sin cargo de Liposonix 18D">Quiero mi evaluación</a>
         </div>
+      </article>
+      <article class="coupon coupon--alt reveal">
+        <div class="coupon__main">
+          <h3>Depilación láser cuerpo completo</h3>
+          <p class="coupon__price">$29.000</p>
+          <p>Vení con una amiga y ella paga la mitad. Durante todo el verano.</p>
+        </div>
+        <div class="coupon__stub">
+          <img src="img/depilacion-laser.webp" alt="Sesión de depilación láser en axila" width="523" height="266" loading="lazy">
+          <a class="btn btn--light" href="#" data-wa="Hola NB, quiero la promo de depilación láser con una amiga">Vamos con mi amiga</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TRATAMIENTOS -->
+  <section class="treat" id="tratamientos" aria-labelledby="treat-t">
+    <div class="treat__head reveal">
+      <h2 id="treat-t">Tratamientos</h2>
+      <p>Elegí una categoría. Los precios que no figuran te los pasamos por WhatsApp.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Categorías de tratamientos">
+      <button role="tab" id="tab-faciales" aria-controls="cat-faciales" aria-selected="true">Faciales</button>
+      <button role="tab" id="tab-corporales" aria-controls="cat-corporales" aria-selected="false" tabindex="-1">Corporales</button>
+      <button role="tab" id="tab-depilacion" aria-controls="cat-depilacion" aria-selected="false" tabindex="-1">Depilación</button>
+      <button role="tab" id="tab-unas" aria-controls="cat-unas" aria-selected="false" tabindex="-1">Manos y uñas</button>
+      <button role="tab" id="tab-mirada" aria-controls="cat-mirada" aria-selected="false" tabindex="-1">Pestañas y cejas</button>
+      <button role="tab" id="tab-pies" aria-controls="cat-pies" aria-selected="false" tabindex="-1">Pies y podología</button>
+    </div>
+
+    <div class="cat" id="cat-faciales" role="tabpanel" aria-labelledby="tab-faciales">
+      <figure class="cat__pic"><img src="img/crioradio.webp" alt="Equipo de crioradiofrecuencia" width="360" height="760" loading="lazy"></figure>
+      <div class="cat__body">
+        <h3 class="cat__name">Faciales <span>8 tratamientos</span></h3>
+        <ul class="items">
+          <li><b>Plasma rico en plaquetas</b><i>$60.000</i><p>Rostro, cuello y escote. Nuestro tratamiento estrella.</p></li>
+          <li><b>Plasma capilar</b><i>$50.000</i><p>Para la caída del cabello.</p></li>
+          <li><b>Limpieza facial profunda</b><p>Piel limpia, luminosa y sin impurezas.</p></li>
+          <li><b>Hidratación</b><p>Devuelve suavidad y elasticidad.</p></li>
+          <li><b>Peeling</b><p>Renueva la piel y empareja el tono.</p></li>
+          <li><b>Hollywood peel</b><p>Efecto glow inmediato.</p></li>
+          <li><b>Radiofrecuencia</b><p>Estimula colágeno y mejora la firmeza.</p></li>
+          <li><b>Crioradiofrecuencia</b><p>Frío y calor para arrugas finas y flacidez.</p></li>
+        </ul>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__in">
-      <div class="footer__brand"><img src="img/logo-nb.png" alt="" width="56" height="56"><div><b>NB Belleza</b><small>Estética y cursos · San Martín</small></div></div>
-      <nav aria-label="Pie de página"><a href="#servicios">Tratamientos</a><a href="#cursos">Cursos</a><a href="#turnos">Turnos</a><a href="#contacto">Contacto</a></nav>
     </div>
-    <div class="wrap footer__legal">
-      <span>Demo de diseño: fotos de ejemplo.</span>
-      <span>Hecho por <a href="https://mirkosistemas.com" target="_blank" rel="noopener">Mirko Sistemas</a></span>
-    </div>
-  </footer>
 
-  <a class="wa-float js-wa" data-msg="Hola! Quería hacer una consulta." aria-label="Escribinos por WhatsApp"></a>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="js/main.js?v=2"></script>
-  <script src="js/pro.js?v=2"></script>
+    <div class="cat" id="cat-corporales" role="tabpanel" aria-labelledby="tab-corporales">
+      <figure class="cat__pic"><img src="img/liposonix.webp" alt="Cabezal del Liposonix 18D" width="394" height="655" loading="lazy"></figure>
+      <div class="cat__body">
+        <h3 class="cat__name">Corporales <span>9 tratamientos</span></h3>
+        <ul class="items">
+          <li><b>Liposonix 18D</b><i>desde $50.000</i><p>Grasa localizada, sin cirugía. Mirá la promo de verano.</p></li>
+          <li><b>HIFU con crioradio</b><p>Tonifica y reafirma.</p></li>
+          <li><b>Crioradiofrecuencia corporal</b><p>Celulitis, flacidez y adiposidad localizada.</p></li>
+          <li><b>Plasma rico en plaquetas corporal</b><p>Mejora la calidad de la piel.</p></li>
+          <li><b>Maderoterapia</b><p>Modela y activa la circulación.</p></li>
+          <li><b>Drenaje linfático manual</b><p>Desinflama y alivia la retención.</p></li>
+          <li><b>Masajes reductores</b><p>Trabajan las zonas que más te cuestan.</p></li>
+          <li><b>Masajes relajantes y descontracturantes</b><p>Para soltar tensiones.</p></li>
+          <li><b>Quiropraxia</b><p>Alivio para espalda y cuello.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cat" id="cat-depilacion" role="tabpanel" aria-labelledby="tab-depilacion">
+      <figure class="cat__pic"><img src="img/depilacion-laser.webp" alt="Depilación láser" width="523" height="266" loading="lazy"></figure>
+      <div class="cat__body">
+        <h3 class="cat__name">Depilación <span>3 opciones</span></h3>
+        <ul class="items">
+          <li><b>Láser cuerpo completo</b><i>$29.000</i><p>Con la promo, tu amiga paga la mitad.</p></li>
+          <li><b>Láser por zonas</b><p>Depilación definitiva en la zona que elijas.</p></li>
+          <li><b>Tradicional con cera</b><p>Rápida y prolija.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cat" id="cat-unas" role="tabpanel" aria-labelledby="tab-unas">
+      <figure class="cat__pic"><img src="img/esmaltes.webp" alt="Tres esmaltes en tonos rosados" width="420" height="420" loading="lazy"></figure>
+      <div class="cat__body">
+        <h3 class="cat__name">Manos y uñas <span>5 tratamientos</span></h3>
+        <ul class="items">
+          <li><b>Esmaltado semipermanente</b><p>Brillo que dura semanas.</p></li>
+          <li><b>Uñas esculpidas</b><p>Largo y forma a tu medida.</p></li>
+          <li><b>Kapping</b><p>Refuerza tu uña natural.</p></li>
+          <li><b>Nail art</b><p>Diseños a mano.</p></li>
+          <li><b>Spa de manos con parafina</b><p>Hidratación profunda y manos suaves.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cat" id="cat-mirada" role="tabpanel" aria-labelledby="tab-mirada">
+      <figure class="cat__pic"><img src="img/mirada.webp" alt="Mirada con pestañas y cejas cuidadas" width="420" height="420" loading="lazy"></figure>
+      <div class="cat__body">
+        <h3 class="cat__name">Pestañas y cejas <span>5 tratamientos</span></h3>
+        <ul class="items">
+          <li><b>Lifting de pestañas</b><p>Curvatura natural, sin rímel.</p></li>
+          <li><b>Color de pestañas</b><p>Más intensidad todos los días.</p></li>
+          <li><b>Perfilado de cejas</b><p>Forma en armonía con tu rostro.</p></li>
+          <li><b>Laminado de cejas</b><p>Cejas peinadas y con volumen.</p></li>
+          <li><b>Henna</b><p>Color y definición.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cat" id="cat-pies" role="tabpanel" aria-labelledby="tab-pies">
+      <figure class="cat__pic"><img src="img/laser-onicomicosis.webp" alt="Tratamiento láser para onicomicosis en la uña del pie" width="736" height="825" loading="lazy"></figure>
+      <div class="cat__body">
+        <h3 class="cat__name">Pies y podología <span>5 tratamientos</span></h3>
+        <ul class="items">
+          <li><b>Podología</b><p>Atendida por una podóloga con título.</p></li>
+          <li><b>Láser para onicomicosis</b><p>Tratamiento para los hongos en las uñas.</p></li>
+          <li><b>Spa de pies</b><p>Pies suaves y descansados.</p></li>
+          <li><b>Pedicuría</b><p>Cuidado completo de pies y uñas.</p></li>
+          <li><b>Esmaltado</b><p>Común o semipermanente.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTACADOS -->
+  <section class="show" aria-labelledby="show-t">
+    <figure class="show__pic">
+      <img data-show-img src="img/gabinete.webp" alt="Camilla del gabinete de NB Belleza" width="288" height="512" loading="lazy">
+    </figure>
+    <div class="show__body">
+      <h2 id="show-t" class="reveal">Lo más pedido</h2>
+      <div class="show__tabs" role="tablist" aria-label="Tratamientos destacados">
+        <button role="tab" aria-selected="true" data-show="0">Plasma</button>
+        <button role="tab" aria-selected="false" data-show="1" tabindex="-1">Liposonix</button>
+        <button role="tab" aria-selected="false" data-show="2" tabindex="-1">Láser podológico</button>
+      </div>
+      <div class="show__copy" aria-live="polite">
+        <h3 data-show-title>Plasma rico en plaquetas</h3>
+        <p data-show-text>Con tus propias plaquetas estimulamos el colágeno de rostro, cuello y escote. En versión capilar, ayuda a frenar la caída del cabello.</p>
+        <p class="show__price" data-show-price>Facial $60.000 · Capilar $50.000</p>
+      </div>
+      <div class="show__actions">
+        <a class="cell cell--ink" href="#turnos" data-book>Reservar turno</a>
+        <a class="cell" href="#" data-show-wa data-wa="Hola NB, quiero consultar por el plasma rico en plaquetas">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="about" id="nosotros" aria-labelledby="about-t">
+    <div class="about__panel">
+      <div class="about__left">
+        <h2 id="about-t" class="reveal">Profesionales de la estética</h2>
+        <figure class="about__pic">
+          <img src="img/norma-gabinete.webp" alt="Norma en su gabinete, con ambo blanco, el equipo de Liposonix y sus títulos enmarcados en la pared" width="960" height="1280" loading="lazy">
+        </figure>
+      </div>
+      <div class="about__right">
+        <div class="about__block reveal">
+          <h3>Nuestros títulos avalan cada tratamiento</h3>
+          <p>Las que trabajamos en NB somos profesionales con título. Trabajamos con conciencia, cuidando la higiene, la seguridad y el respeto hacia cada clienta.</p>
+        </div>
+        <div class="about__block reveal">
+          <h3>Norma Beatriz Moran, directora</h3>
+          <p>NB son sus iniciales. Cosmiatra superior por la UBA, dermatocosmiatra, podóloga, maquilladora, manicura y psicóloga social. 18 años en estética y 12 formando profesionales.</p>
+        </div>
+        <div class="about__nums reveal">
+          <p><b>18</b> años de oficio</p>
+          <p><b>12</b> años enseñando</p>
+        </div>
+        <a class="btn btn--light reveal" href="#cursos">Conocé nuestros cursos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURSOS -->
+  <section class="courses" id="cursos" aria-labelledby="courses-t">
+    <div class="courses__head reveal">
+      <h2 id="courses-t">Cursos y talleres</h2>
+      <p>Aprendé con quien enseña hace 12 años. Grupos reducidos, práctica con modelo y materiales incluidos. Te llevás el certificado y toda la teoría en PDF.</p>
+    </div>
+    <div class="courses__cols">
+      <div class="courses__col reveal">
+        <h3 class="cat__name">Talleres <span>presenciales</span></h3>
+        <ul class="items items--one">
+          <li><b>Lifting de pestañas</b><i>$40.000</i><p>Sábado 5 de diciembre, de 14 a 18 h.</p></li>
+          <li><b>Laminado, perfilado y henna de cejas</b><p>Clase teórica y práctica.</p></li>
+          <li><b>Talleres de febrero</b><p>Pestañas y más. Consultá las fechas.</p></li>
+        </ul>
+      </div>
+      <div class="courses__col reveal">
+        <h3 class="cat__name">Cursos <span>híbridos</span></h3>
+        <ul class="items items--one">
+          <li><b>Podoestética</b><i>4 meses</i><p>Teoría online y prácticas presenciales.</p></li>
+          <li><b>Cosmetología</b><i>5 meses</i><p>Teoría online y prácticas presenciales.</p></li>
+        </ul>
+        <p class="courses__note">Inscripción en febrero. Las clases empiezan en marzo. Te anotás por WhatsApp con una seña.</p>
+      </div>
+    </div>
+    <a class="btn reveal" href="#" data-wa="Hola NB, quiero información de los cursos y talleres">Quiero inscribirme</a>
+  </section>
+
+  <!-- TURNOS (Agendame) -->
+  <section class="book" id="turnos" aria-labelledby="book-t">
+    <div class="book__head reveal">
+      <h2 id="book-t">Reservá tu turno online</h2>
+      <p>Elegí el tratamiento, el día y el horario desde el celular, a cualquier hora y sin esperar respuesta.</p>
+      <div class="book__actions">
+        <a class="btn" href="#" data-book-online>Reservar turno online</a>
+        <a class="link" href="#" data-wa="Hola NB, quiero sacar un turno">Prefiero escribir por WhatsApp</a>
+      </div>
+    </div>
+    <div class="flow reveal" aria-hidden="true"><svg data-flow viewBox="0 0 1200 270" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <ol class="flow__steps">
+      <li class="reveal"><h3>Elegís</h3><p>El tratamiento, el día y el horario que te quedan cómodos.</p></li>
+      <li class="reveal"><h3>Confirmás</h3><p>Con una seña del 30%. El resto, en efectivo o transferencia.</p></li>
+      <li class="reveal"><h3>Te recordamos</h3><p>Por WhatsApp, antes del turno. Si no podés venir, avisá con 24 h.</p></li>
+    </ol>
+    <p class="book__rules reveal">Tolerancia de 15 minutos, salvo que avises con tiempo.</p>
+  </section>
+
+  <!-- SELLOS (GetLoyaltyCore) -->
+  <section class="stamps" id="sellos" aria-labelledby="stamps-t">
+    <div class="stamps__text reveal">
+      <h2 id="stamps-t">Tu tarjeta de sellos</h2>
+      <p>Cada visita suma un sello en tu celular. Al completar <span data-stamps-total>10</span>, te llevás <span data-stamps-prize>una limpieza facial de regalo</span>.</p>
+      <p>Te registrás gratis con tu nombre y tu celular, mostrás tu código en cada visita y nosotras sumamos el sello.</p>
+      <a class="btn" href="#" data-stamps-link>Quiero mi tarjeta</a>
+    </div>
+    <div class="card reveal" aria-label="Ejemplo de tarjeta de sellos con 7 de 10 sellos">
+      <div class="card__top">
+        <img src="img/logo-nb.webp" alt="" width="56" height="56" loading="lazy">
+        <p><b>NB belleza</b><span>Tarjeta de sellos</span></p>
+      </div>
+      <div class="card__grid" data-stamps-grid></div>
+      <p class="card__foot"><span data-stamps-count>7 de 10</span> · <span data-stamps-prize>una limpieza facial de regalo</span></p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto" aria-labelledby="contact-t">
+    <div class="contact__text">
+      <h2 id="contact-t" class="reveal">Contacto y horarios</h2>
+      <p class="contact__now reveal" data-status><span class="status__dot" aria-hidden="true"></span><span data-status-text>Escribinos por WhatsApp</span></p>
+      <table class="hours reveal" data-hours>
+        <caption class="sr">Horarios de atención</caption>
+        <tbody>
+          <tr data-day="1"><th scope="row">Lunes</th><td>9 a 16 h</td></tr>
+          <tr data-day="2"><th scope="row">Martes</th><td>9 a 19 h</td></tr>
+          <tr data-day="3"><th scope="row">Miércoles</th><td>9 a 16 h</td></tr>
+          <tr data-day="4"><th scope="row">Jueves</th><td>9 a 19 h</td></tr>
+          <tr data-day="5"><th scope="row">Viernes</th><td>9 a 19 h</td></tr>
+          <tr data-day="6"><th scope="row">Sábado</th><td>9 a 19 h</td></tr>
+          <tr data-day="0"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+        </tbody>
+      </table>
+      <p class="reveal">San Martín, zona Tribunales. Te pasamos la dirección exacta cuando confirmás el turno.</p>
+      <ul class="contact__links reveal">
+        <li><a href="#" data-wa="Hola NB, quería hacer una consulta">WhatsApp 11 2796-2010</a></li>
+        <li><a href="https://www.instagram.com/nbbelleza/" target="_blank" rel="noopener">Instagram @nbbelleza</a></li>
+        <li><a href="https://www.facebook.com/search/top?q=NB%20Belleza" target="_blank" rel="noopener">Facebook NB Belleza</a></li>
+        <li><a href="mailto:nbestetica9@gmail.com">nbestetica9@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="contact__map reveal">
+      <iframe title="Mapa de San Martín, zona Tribunales" src="https://www.google.com/maps?q=Tribunales%20de%20San%20Mart%C3%ADn%2C%20Buenos%20Aires&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot__mark" aria-hidden="true">NB belleza</p>
+  <div class="foot__row">
+    <nav aria-label="Pie de página">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#promos">Promos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#turnos">Turnos</a>
+      <a href="#sellos">Sellos</a>
+    </nav>
+    <p>Estética y cursos · San Martín, zona Tribunales</p>
+  </div>
+  <div class="foot__row foot__row--last">
+    <p>© <span data-year>2026</span> NB Belleza · Hecho por <a href="https://mirkosistemas.com" target="_blank" rel="noopener">Mirko Sistemas</a></p>
+    <a class="btn btn--small" href="#top">Volver arriba</a>
+  </div>
+</footer>
+
+<a class="wa" href="#" data-wa="Hola NB, quería hacer una consulta" aria-label="Escribinos por WhatsApp">
+  <span class="wa__label">Escribinos</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script src="js/main.js" defer></script>
 </body>
 </html>
