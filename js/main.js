@@ -4,8 +4,6 @@
 var NB = {
   whatsapp: "5491127962010",
   reservaOnline: "https://nbbelleza.agendameturnos.com",        // Agendame
-  tarjetaSellos: "https://nbbelleza.getloyaltycore.com/registro", // GetLoyaltyCore
-  sellos: { total: 10, ejemplo: 7, premio: "una limpieza facial de regalo" },
   // 0 domingo … 6 sábado · [abre, cierra] en horas
   horarios: { 0: null, 1: [9, 16], 2: [9, 19], 3: [9, 16], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
   destacados: [
@@ -38,7 +36,6 @@ var NB = {
   function wireWa(a) { a.href = waLink(a.getAttribute("data-wa")); a.target = "_blank"; a.rel = "noopener"; }
   $$("[data-wa]").forEach(wireWa);
   $$("[data-book-online]").forEach(function (a) { a.href = NB.reservaOnline; a.target = "_blank"; a.rel = "noopener"; });
-  $$("[data-stamps-link]").forEach(function (a) { a.href = NB.tarjetaSellos; a.target = "_blank"; a.rel = "noopener"; });
   var y = $("[data-year]"); if (y) y.textContent = new Date().getFullYear();
 
   /* Barra -------------------------------------------------------- */
@@ -48,7 +45,9 @@ var NB = {
   function onScroll() {
     var s = window.scrollY;
     bar.classList.toggle("is-scrolled", s > 8);
-    wa.classList.toggle("is-in", s > hero.offsetHeight * 0.55);
+    var form = document.querySelector("[data-ask]"), r = form ? form.getBoundingClientRect() : null;
+    var formOnScreen = r && r.top < window.innerHeight * 0.85 && r.bottom > 80;
+    wa.classList.toggle("is-in", s > hero.offsetHeight * 0.55 && !formOnScreen);
   }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   // saludo del botón de WhatsApp: se abre una vez y se cierra solo
@@ -154,24 +153,37 @@ var NB = {
     });
   });
 
-  /* Tarjeta de sellos ---------------------------------------- */
-  var S = NB.sellos;
-  $$("[data-stamps-total]").forEach(function (e) { e.textContent = S.total; });
-  $$("[data-stamps-prize]").forEach(function (e) { e.textContent = S.premio; });
-  $$("[data-stamps-count]").forEach(function (e) { e.textContent = S.ejemplo + " de " + S.total; });
-  var grid = $("[data-stamps-grid]");
-  var tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var gift = '<svg viewBox="0 0 24 24" aria-hidden="true" style="opacity:1;transform:none"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z" fill="none" stroke="#93525B" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-  for (var k = 0; k < S.total; k++) {
-    var st = document.createElement("span");
-    st.className = "stamp" + (k === S.total - 1 ? " is-prize" : "");
-    st.innerHTML = k === S.total - 1 ? gift : tick;
-    grid.appendChild(st);
-  }
-  function fillStamps() {
-    $$(".stamp", grid).forEach(function (s, i) {
-      if (i < S.ejemplo) setTimeout(function () { s.classList.add("is-on"); }, reduce ? 0 : 220 + i * 140);
+  /* Formulario "quiero que me contacten" -> WhatsApp ------------------ */
+  var ask = $("[data-ask]");
+  if (ask) {
+    var nameIn = $("[data-ask-name]", ask), note = $("[data-ask-note]", ask);
+    var preview = $("[data-ask-preview]", ask), err = $("[data-ask-error]", ask);
+    var picked = function (n) { var r = $('input[name="' + n + '"]:checked', ask); return r ? r.value : ""; };
+    var compose = function () {
+      var name = nameIn.value.trim(), what = picked("que"), when = picked("cuando"), extra = note.value.trim();
+      var t = "Hola NB" + (name ? ", soy " + name : "") + ". ";
+      t += what ? "Quiero consultar por " + what : "Quería hacer una consulta";
+      t += when ? ", me queda mejor " + when + "." : ".";
+      if (extra) t += " " + extra;
+      return t;
+    };
+    var pop = function () {
+      if (reduce) return;
+      preview.classList.toggle("is-pop", false); void preview.offsetWidth; preview.classList.toggle("is-pop", true);
+      setTimeout(function () { preview.classList.toggle("is-pop", false); }, 250);
+    };
+    var paint = function () { preview.textContent = compose(); pop(); };
+    ask.addEventListener("input", paint);
+    ask.addEventListener("change", paint);
+    ask.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!nameIn.value.trim()) {
+        err.hidden = false; nameIn.setAttribute("aria-invalid", "true"); nameIn.focus(); return;
+      }
+      err.hidden = true; nameIn.removeAttribute("aria-invalid");
+      window.open(waLink(compose()), "_blank", "noopener");
     });
+    preview.textContent = compose();
   }
 
   /* Diagrama de turnos: muchos círculos que se ordenan ----------------- */
@@ -205,7 +217,6 @@ var NB = {
   var starters = [$(".hero__text"), $(".hero__disc"), $(".hero__photo")];
   function reveal(el) {
     el.classList.add("in");
-    if (el.classList.contains("card")) fillStamps();
     if (el.classList.contains("flow")) playFlow();
   }
   requestAnimationFrame(function () { setTimeout(function () { starters.forEach(function (el) { if (el) el.classList.add("in"); }); }, 60); });
