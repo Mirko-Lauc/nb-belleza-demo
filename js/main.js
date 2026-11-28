@@ -186,38 +186,14 @@ var NB = {
     preview.textContent = compose();
   }
 
-  /* Diagrama de turnos: muchos círculos que se ordenan ----------------- */
-  var svg = $("[data-flow]");
-  var dots = [];
-  if (svg) {
-    var NS = "http://www.w3.org/2000/svg", N = 132, seed = 7;
-    var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    for (var i = 0; i < N; i++) {
-      var third = i % 3; // 0 suelto · 1 cinta · 2 en orden
-      var x, y, r = 6 + rnd() * 2, fill;
-      if (third === 0) { x = 30 + rnd() * 330; y = 25 + rnd() * 220; fill = rnd() > .5 ? "#E7D3CC" : "#D9B9B3"; }
-      else if (third === 1) { var c = Math.floor(i / 3); x = 420 + (c % 22) * 16.5; y = 113 + (Math.floor(c / 22) % 3) * 22; fill = "#B9817F"; }
-      else { var c2 = Math.floor(i / 3); x = 830 + (c2 % 11) * 32; y = 40 + Math.floor(c2 / 11) * 48; fill = "#93525B"; }
-      var circ = document.createElementNS(NS, "circle");
-      circ.setAttribute("cx", x); circ.setAttribute("cy", y); circ.setAttribute("r", r.toFixed(1)); circ.setAttribute("fill", fill);
-      var dx = (600 - x) * .35, dy = (135 - y) * .5;
-      circ.style.transformOrigin = x + "px " + y + "px";
-      if (!reduce) circ.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) scale(.3)";
-      circ.style.transitionDelay = Math.round(rnd() * 500) + "ms";
-      svg.appendChild(circ); dots.push(circ);
-    }
-  }
-  function playFlow() { dots.forEach(function (c) { c.style.transform = "none"; }); }
-
   /* Entradas al hacer scroll ----------------------------------------- */
   // escalonado dentro de cada sección
   $$("section").forEach(function (sec) {
     $$(".reveal", sec).forEach(function (el, i) { el.style.setProperty("--d", Math.min(i, 6) * 80 + "ms"); });
   });
-  var starters = [$(".hero__text"), $(".hero__disc"), $(".hero__photo")];
+  var starters = [$(".hero__text"), $(".hero__photo")];
   function reveal(el) {
     el.classList.add("in");
-    if (el.classList.contains("flow")) playFlow();
   }
   requestAnimationFrame(function () { setTimeout(function () { starters.forEach(function (el) { if (el) el.classList.add("in"); }); }, 60); });
   if ("IntersectionObserver" in window && !reduce) {
