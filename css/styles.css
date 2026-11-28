@@ -53,6 +53,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn--light{background:var(--pale);color:var(--ink)}
 .btn--light:hover{background:#fff}
 .link{font:500 17px/1 var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:6px;text-decoration-thickness:2px;transition:text-underline-offset .2s var(--ease),color .2s}
+.link{display:inline-block;padding:8px 0}
+.foot__row nav a,.foot__legal a,.foot__row--last p a{display:inline-block;padding:8px 0}
 .link:hover{text-underline-offset:9px;color:var(--rose-deep)}
 
 /* ---------- barra ---------- */
