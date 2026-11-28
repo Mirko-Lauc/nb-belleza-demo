@@ -129,6 +129,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .items li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--rose)}
 .items b{font-weight:500;font-size:18px;line-height:1.35}
 .items i{font-style:normal;font-weight:500;color:var(--rose-deep);white-space:nowrap;line-height:1.35}
+.items__book{grid-column:1 / -1;justify-self:start;margin-top:6px;padding:6px 0;font-size:15px;font-weight:500;color:var(--rose-deep);text-decoration:underline;text-underline-offset:4px}
+.items__book:hover{color:var(--rose-press)}
 .items p{grid-column:1 / -1;font-size:var(--t-small);color:var(--muted);margin-top:4px;max-width:38ch}
 
 /* ---------- destacados ---------- */

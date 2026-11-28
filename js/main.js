@@ -4,6 +4,44 @@
 var NB = {
   whatsapp: "5491127962010",
   reservaOnline: "https://nbbelleza.agendameturnos.com",        // Agendame
+  // Tratamientos cargados en Agendame: nombre en la web -> id del servicio (abre la reserva con ese tratamiento elegido)
+  servicios: {
+    "Plasma rico en plaquetas": "0e1835c8-8cc2-484b-80ac-42e93b8f02f6",
+    "Plasma capilar": "a5b25235-ab6e-47b6-be54-ce779782fd8e",
+    "Limpieza facial profunda": "4de55eb6-6b28-4b49-bdd6-eb27e6c625b3",
+    "Hidratación": "41208f4d-8325-47cb-87ed-2a493c90dd4a",
+    "Peeling": "4b0af0a1-15b9-41a8-9a39-4e25c00e04ab",
+    "Hollywood peel": "9024a1d9-875b-4186-b30c-306b08b9f642",
+    "Radiofrecuencia": "abed0df4-2098-4aae-93e2-6a2bb2676c17",
+    "Crioradiofrecuencia": "1b6cb9f8-b615-428d-bb1e-cf8a41323412",
+    "Liposonix 18D": "1c668a75-1aca-4bf6-af52-2316b066b5ad",
+    "HIFU con crioradio": "fd19e6fa-c0b4-4be4-bd00-b1190e7d3204",
+    "Crioradiofrecuencia corporal": "a988c8b9-1a93-4df8-8178-9b7d96d9a45c",
+    "Plasma rico en plaquetas corporal": "79154a1a-6bba-4ed7-be68-6809dcabe54d",
+    "Maderoterapia": "f607eea4-678d-49ba-a59c-9e90bc80aa06",
+    "Drenaje linfático manual": "6675f4a9-1e78-40d9-9694-f7c76a7b701b",
+    "Masajes reductores": "79cce25a-484b-4c48-a344-3d6ae17657df",
+    "Masajes relajantes y descontracturantes": "81c3373d-5116-4460-b474-66a9d644e33a",
+    "Quiropraxia": "9fa1e346-22ae-4488-af2d-423f09c7c7ad",
+    "Láser cuerpo completo": "015d512d-2059-4562-a682-d242b7851d1c",
+    "Láser por zonas": "696fc4c9-1338-4fc0-9742-34091105f7d5",
+    "Tradicional con cera": "115e5667-8b35-441b-af34-54a7f6d618a6",
+    "Esmaltado semipermanente": "239fb16e-10de-479f-9e9f-2cc387e8db89",
+    "Uñas esculpidas": "4ffd14e8-9823-4c92-b0d3-873f4e7c5665",
+    "Kapping": "f48608ab-50b6-4c20-8a85-5e43ca4e8437",
+    "Nail art": "41616ab1-9b06-4d88-a1a1-c3b094c66e48",
+    "Spa de manos con parafina": "73ef8cf1-7186-452a-9b46-a1b5795be675",
+    "Lifting de pestañas": "e94f5df1-db34-46fb-8f5d-c2b7fcb2d6d8",
+    "Color de pestañas": "f22f3aee-0b7d-4856-b892-db20f31ab370",
+    "Perfilado de cejas": "e368d0f2-5ec1-4bac-bf97-a523fe360c40",
+    "Laminado de cejas": "cafedec3-6b2c-428a-b65a-958735420b6a",
+    "Henna": "a74ab3ec-17ea-41e2-8043-c88b57164817",
+    "Podología": "147b2272-1888-46b3-8cdc-dc3f1c0706a2",
+    "Láser para onicomicosis": "86fe6087-7dc9-46e6-ac71-6ef0469a3202",
+    "Spa de pies": "2b0c1c91-de73-400b-9efb-43406c127cb4",
+    "Pedicuría": "f9af2683-4877-473e-b66d-d13da02b348d",
+    "Esmaltado": "d09bf32d-de8b-44e1-92f2-87d21ff2f6ec"
+  },
   // Cuando exista el Perfil de Google, pegar acá el link "Pedir reseñas" (g.page/r/.../review)
   resenaGoogle: "https://www.google.com/maps/search/?api=1&query=NB+Belleza+San+Mart%C3%ADn",
   // 0 domingo … 6 sábado · [abre, cierra] en horas
@@ -12,17 +50,17 @@ var NB = {
     { img: "img/plasma.webp", w: 960, h: 1200, alt: "Tratamiento facial con equipo profesional",
       titulo: "Plasma rico en plaquetas",
       texto: "Con tus propias plaquetas estimulamos el colágeno de rostro, cuello y escote. En versión capilar, ayuda a frenar la caída del cabello.",
-      precio: "Facial $60.000 · Capilar $50.000",
+      precio: "Facial $60.000 · Capilar $50.000", servicio: "Plasma rico en plaquetas",
       wa: "Hola NB, quiero consultar por el plasma rico en plaquetas" },
     { img: "img/liposonix-masaje.webp", w: 960, h: 1200, alt: "Tratamiento corporal sobre camilla",
       titulo: "Liposonix 18D",
       texto: "Trabaja sobre la grasa localizada y reduce centímetros en una sola sesión, sin cirugía ni tiempo de recuperación. La evaluación es sin cargo.",
-      precio: "Desde $50.000",
+      precio: "Desde $50.000", servicio: "Liposonix 18D",
       wa: "Hola NB, quiero consultar por Liposonix 18D" },
     { img: "img/podologia.webp", w: 960, h: 1200, alt: "Atención podológica del pie",
       titulo: "Láser para onicomicosis",
-      texto: "Tratamiento láser para los hongos en las uñas de los pies, hecho por una podóloga con título. Es de lo más buscado en Google.",
-      precio: "Consultá el valor por WhatsApp",
+      texto: "Tratamiento láser para los hongos en las uñas de los pies, hecho por una podóloga con título.",
+      precio: "Consultá el valor por WhatsApp", servicio: "Láser para onicomicosis",
       wa: "Hola NB, quiero consultar por el tratamiento láser para onicomicosis" }
   ]
 };
@@ -37,7 +75,18 @@ var NB = {
   /* Links ---------------------------------------------------------- */
   function wireWa(a) { a.href = waLink(a.getAttribute("data-wa")); a.target = "_blank"; a.rel = "noopener"; }
   $$("[data-wa]").forEach(wireWa);
-  $$("[data-book-online]").forEach(function (a) { a.href = NB.reservaOnline; a.target = "_blank"; a.rel = "noopener"; });
+  var bookUrl = function (name) { var id = name && NB.servicios[name]; return NB.reservaOnline + (id ? "/?servicio=" + id : ""); };
+  function wireBook(a) { a.href = bookUrl(a.getAttribute("data-book-online")); a.target = "_blank"; a.rel = "noopener"; }
+  $$("[data-book-online]").forEach(wireBook);
+  // cada tratamiento de la lista con su propio "Reservar"
+  $$("#tratamientos .items li").forEach(function (li) {
+    var name = $("b", li).textContent.trim();
+    if (!NB.servicios[name]) return;
+    var a = document.createElement("a");
+    a.className = "items__book"; a.textContent = "Reservar"; a.setAttribute("data-book-online", name);
+    a.setAttribute("aria-label", "Reservar " + name);
+    wireBook(a); li.appendChild(a);
+  });
   var y = $("[data-year]"); if (y) y.textContent = new Date().getFullYear();
 
   /* Barra -------------------------------------------------------- */
@@ -140,6 +189,7 @@ var NB = {
     $("[data-show-text]").textContent = it.texto;
     $("[data-show-price]").textContent = it.precio;
     var w = $("[data-show-wa]"); w.setAttribute("data-wa", it.wa); wireWa(w);
+    var bk = $("[data-show-book]"); bk.setAttribute("data-book-online", it.servicio); wireBook(bk);
     sImg.classList.add("is-swapping");
     setTimeout(function () {
       sImg.src = it.img; sImg.width = it.w; sImg.height = it.h; sImg.alt = it.alt;
