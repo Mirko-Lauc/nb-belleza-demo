@@ -4,20 +4,22 @@
 var NB = {
   whatsapp: "5491127962010",
   reservaOnline: "https://nbbelleza.agendameturnos.com",        // Agendame
+  // Cuando exista el Perfil de Google, pegar acá el link "Pedir reseñas" (g.page/r/.../review)
+  resenaGoogle: "https://www.google.com/maps/search/?api=1&query=NB+Belleza+San+Mart%C3%ADn",
   // 0 domingo … 6 sábado · [abre, cierra] en horas
   horarios: { 0: null, 1: [9, 16], 2: [9, 19], 3: [9, 16], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
   destacados: [
-    { img: "img/gabinete.webp", w: 288, h: 512, alt: "Camilla del gabinete de NB Belleza",
+    { img: "img/plasma.webp", w: 960, h: 1200, alt: "Tratamiento facial con equipo profesional",
       titulo: "Plasma rico en plaquetas",
       texto: "Con tus propias plaquetas estimulamos el colágeno de rostro, cuello y escote. En versión capilar, ayuda a frenar la caída del cabello.",
       precio: "Facial $60.000 · Capilar $50.000",
       wa: "Hola NB, quiero consultar por el plasma rico en plaquetas" },
-    { img: "img/liposonix.webp", w: 394, h: 655, alt: "Equipo Liposonix 18D",
+    { img: "img/liposonix-masaje.webp", w: 960, h: 1200, alt: "Tratamiento corporal sobre camilla",
       titulo: "Liposonix 18D",
       texto: "Trabaja sobre la grasa localizada y reduce centímetros en una sola sesión, sin cirugía ni tiempo de recuperación. La evaluación es sin cargo.",
       precio: "Desde $50.000",
       wa: "Hola NB, quiero consultar por Liposonix 18D" },
-    { img: "img/laser-onicomicosis.webp", w: 736, h: 825, alt: "Tratamiento láser para onicomicosis",
+    { img: "img/podologia.webp", w: 960, h: 1200, alt: "Atención podológica del pie",
       titulo: "Láser para onicomicosis",
       texto: "Tratamiento láser para los hongos en las uñas de los pies, hecho por una podóloga con título. Es de lo más buscado en Google.",
       precio: "Consultá el valor por WhatsApp",
@@ -152,6 +154,18 @@ var NB = {
       if (e.key === "ArrowLeft") { e.preventDefault(); showItem((i - 1 + sTabs.length) % sTabs.length, true); }
     });
   });
+
+  /* Reseña en Google ------------------------------------------------ */
+  $$("[data-review]").forEach(function (a) { a.href = NB.resenaGoogle; a.target = "_blank"; a.rel = "noopener"; });
+  var stars = $$("[data-stars] button");
+  function fill(n) { stars.forEach(function (b, i) { b.classList.toggle("is-on", i < n); }); }
+  stars.forEach(function (b, i) {
+    b.addEventListener("mouseenter", function () { fill(i + 1); });
+    b.addEventListener("focus", function () { fill(i + 1); });
+    b.addEventListener("click", function () { fill(i + 1); window.open(NB.resenaGoogle, "_blank", "noopener"); });
+  });
+  var starBox = $("[data-stars]");
+  if (starBox) starBox.addEventListener("mouseleave", function () { fill(0); });
 
   /* Formulario "quiero que me contacten" -> WhatsApp ------------------ */
   var ask = $("[data-ask]");
