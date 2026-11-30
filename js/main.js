@@ -8,7 +8,8 @@ var NB = {
   // Tratamientos cargados en Agendame: nombre en la web -> id del servicio (abre la reserva con ese tratamiento elegido)
   servicios: {
     "Plasma rico en plaquetas": "0e1835c8-8cc2-484b-80ac-42e93b8f02f6",
-    "Plasma capilar": "a5b25235-ab6e-47b6-be54-ce779782fd8e",
+    "Plasma rico en plaquetas capilar": "a5b25235-ab6e-47b6-be54-ce779782fd8e",
+    "Tratamiento capilar con exosomas": "8cd14106-98fc-465a-bea4-4c19062cac80",
     "Limpieza facial profunda": "4de55eb6-6b28-4b49-bdd6-eb27e6c625b3",
     "Hidratación": "41208f4d-8325-47cb-87ed-2a493c90dd4a",
     "Peeling": "4b0af0a1-15b9-41a8-9a39-4e25c00e04ab",
