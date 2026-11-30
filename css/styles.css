@@ -133,6 +133,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .items i{font-style:normal;font-weight:500;color:var(--rose-deep);white-space:nowrap;line-height:1.35}
 .items__book{grid-column:1 / -1;justify-self:start;margin-top:6px;padding:6px 0;font-size:15px;font-weight:500;color:var(--rose-deep);text-decoration:underline;text-underline-offset:4px}
 .items__book:hover{color:var(--rose-press)}
+.items__pro{grid-column:1 / -1;font-size:14px;font-weight:500;color:var(--rose-deep);margin-top:6px}
 .items p{grid-column:1 / -1;font-size:var(--t-small);color:var(--muted);margin-top:4px;max-width:38ch}
 
 /* ---------- destacados ---------- */
@@ -213,6 +214,23 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 
 /* formulario "quiero que me contacten" → WhatsApp */
+.team{padding:var(--gap) var(--m) 0}
+.team__head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:56px}
+.team__head h2{grid-column:1 / 7;font-size:var(--t-h2)}
+.team__head p{grid-column:8 / 13;color:var(--muted)}
+.team__grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media (max-width:1280px){.team__grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.team__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.team__grid{grid-template-columns:1fr}}
+.team__card{background:var(--ground-2);border-radius:var(--r-pic);padding:32px 26px 26px;display:flex;flex-direction:column;gap:14px}
+.team__card h3{font:500 clamp(26px,2.2vw,32px)/1.1 var(--serif)}
+.team__card p{color:var(--ink);max-width:40ch}
+.team__meta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--t-small);color:var(--muted)}
+.team__meta li{padding-left:22px;position:relative}
+.team__meta li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--rose)}
+.team__wa{margin-top:auto;align-self:flex-start;padding:8px 0;font-weight:500;color:var(--rose-deep);text-decoration:underline;text-underline-offset:4px}
+.team__wa:hover{color:var(--rose-press)}
+@media (max-width:1080px){.team__head h2,.team__head p{grid-column:1 / -1}.team__head{margin-bottom:36px}}
 .review{padding:120px var(--m) 40px}
 .review__card{background:var(--ground-2);border-radius:40px;padding:72px 48px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
 .review h2{font-size:var(--t-h2);font-weight:500}

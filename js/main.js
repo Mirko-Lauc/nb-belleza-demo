@@ -4,6 +4,7 @@
 var NB = {
   whatsapp: "5491127962010",
   reservaOnline: "https://nbbelleza.agendameturnos.com",        // Agendame
+  // Los tratamientos de otros profesionales del equipo no van acá: llevan data-wa-item en el HTML y se piden por WhatsApp.
   // Tratamientos cargados en Agendame: nombre en la web -> id del servicio (abre la reserva con ese tratamiento elegido)
   servicios: {
     "Plasma rico en plaquetas": "0e1835c8-8cc2-484b-80ac-42e93b8f02f6",
@@ -12,35 +13,29 @@ var NB = {
     "Hidratación": "41208f4d-8325-47cb-87ed-2a493c90dd4a",
     "Peeling": "4b0af0a1-15b9-41a8-9a39-4e25c00e04ab",
     "Hollywood peel": "9024a1d9-875b-4186-b30c-306b08b9f642",
-    "Radiofrecuencia": "abed0df4-2098-4aae-93e2-6a2bb2676c17",
+    "Radiofrecuencia tripolar": "abed0df4-2098-4aae-93e2-6a2bb2676c17",
     "Criorradiofrecuencia": "1b6cb9f8-b615-428d-bb1e-cf8a41323412",
+    "Microneedling con Dermapen": "93bf689d-9de4-4ffe-b5dc-410bc93bf4a4",
+    "Exosomas con PDRN": "36957be9-bfdf-4fc8-94ad-1a7d889e6fa9",
+    "BB Glow": "45790ba0-d47a-4d96-98f7-7a8589995d15",
+    "Hidralips": "26f66ae5-cf2b-49d1-8bdf-6c953a55520f",
+    "BB Lips": "fa5fa175-23d9-4f29-8fd5-336eba6e36b3",
+    "Hilos reabsorbibles de colágeno": "10ddedb6-b0f4-4f6d-9dd2-d7f5f1714269",
+    "Lifting facial japonés": "1130a32d-53fa-47ce-9a7b-a55ab4e9f7ba",
     "Liposonix 18D": "1c668a75-1aca-4bf6-af52-2316b066b5ad",
     "HIFU con criorradio": "fd19e6fa-c0b4-4be4-bd00-b1190e7d3204",
     "Criorradiofrecuencia corporal": "a988c8b9-1a93-4df8-8178-9b7d96d9a45c",
     "Plasma rico en plaquetas corporal": "79154a1a-6bba-4ed7-be68-6809dcabe54d",
-    "Maderoterapia": "f607eea4-678d-49ba-a59c-9e90bc80aa06",
-    "Drenaje linfático manual": "6675f4a9-1e78-40d9-9694-f7c76a7b701b",
-    "Masajes reductores": "79cce25a-484b-4c48-a344-3d6ae17657df",
-    "Masajes relajantes y descontracturantes": "81c3373d-5116-4460-b474-66a9d644e33a",
-    "Quiropraxia": "9fa1e346-22ae-4488-af2d-423f09c7c7ad",
     "Láser cuerpo completo": "015d512d-2059-4562-a682-d242b7851d1c",
     "Láser por zonas": "696fc4c9-1338-4fc0-9742-34091105f7d5",
     "Tradicional con cera": "115e5667-8b35-441b-af34-54a7f6d618a6",
-    "Esmaltado semipermanente": "239fb16e-10de-479f-9e9f-2cc387e8db89",
-    "Uñas esculpidas": "4ffd14e8-9823-4c92-b0d3-873f4e7c5665",
-    "Kapping": "f48608ab-50b6-4c20-8a85-5e43ca4e8437",
-    "Nail art": "41616ab1-9b06-4d88-a1a1-c3b094c66e48",
-    "Spa de manos con parafina": "73ef8cf1-7186-452a-9b46-a1b5795be675",
     "Lifting de pestañas": "e94f5df1-db34-46fb-8f5d-c2b7fcb2d6d8",
     "Color de pestañas": "f22f3aee-0b7d-4856-b892-db20f31ab370",
     "Perfilado de cejas": "e368d0f2-5ec1-4bac-bf97-a523fe360c40",
     "Laminado de cejas": "cafedec3-6b2c-428a-b65a-958735420b6a",
     "Henna": "a74ab3ec-17ea-41e2-8043-c88b57164817",
     "Podología": "147b2272-1888-46b3-8cdc-dc3f1c0706a2",
-    "Láser para onicomicosis": "86fe6087-7dc9-46e6-ac71-6ef0469a3202",
-    "Spa de pies": "2b0c1c91-de73-400b-9efb-43406c127cb4",
-    "Pedicuría": "f9af2683-4877-473e-b66d-d13da02b348d",
-    "Esmaltado": "d09bf32d-de8b-44e1-92f2-87d21ff2f6ec"
+    "Láser para onicomicosis": "86fe6087-7dc9-46e6-ac71-6ef0469a3202"
   },
   // Cuando exista el Perfil de Google, pegar acá el link "Pedir reseñas" (g.page/r/.../review)
   resenaGoogle: "https://www.google.com/maps/search/?api=1&query=NB+Belleza+San+Mart%C3%ADn",
@@ -81,6 +76,13 @@ var NB = {
   // cada tratamiento de la lista con su propio "Reservar"
   $$("#tratamientos .items li").forEach(function (li) {
     var name = $("b", li).textContent.trim();
+    if (li.hasAttribute("data-wa-item")) {
+      var pro = li.getAttribute("data-wa-item"), w = document.createElement("a");
+      w.className = "items__book"; w.textContent = "Pedir turno por WhatsApp";
+      w.setAttribute("data-wa", "Hola! Quiero un turno de " + name + (pro ? " con " + pro : "") + ".");
+      w.setAttribute("aria-label", "Pedir turno de " + name + " por WhatsApp");
+      wireWa(w); li.appendChild(w); return;
+    }
     if (!NB.servicios[name]) return;
     var a = document.createElement("a");
     a.className = "items__book"; a.textContent = "Reservar"; a.setAttribute("data-book-online", name);
