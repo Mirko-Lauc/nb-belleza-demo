@@ -46,7 +46,7 @@ var NB = {
   // Días especiales (mes-día): [abre, cierra] o null si está cerrado. Pisan el horario de la semana.
   especiales: { "12-24": [9, 15], "12-25": null, "12-31": null, "01-01": null },
   destacados: [
-    { img: "img/plasma.webp", w: 960, h: 1200, alt: "Tratamiento facial con equipo profesional",
+    { img: "img/plasma-2.webp", w: 960, h: 1200, alt: "Plasma rico en plaquetas aplicado en el rostro",
       titulo: "Plasma rico en plaquetas",
       texto: "Con tus propias plaquetas estimulamos el colágeno de rostro, cuello y escote. En versión capilar, ayuda a frenar la caída del cabello.",
       precio: "Facial $60.000 · Capilar $50.000", servicio: "Plasma rico en plaquetas",
@@ -61,7 +61,7 @@ var NB = {
       texto: "Tratamiento láser para los hongos en las uñas de los pies, hecho por una podóloga con título.",
       precio: "$30.000", servicio: "Láser para onicomicosis",
       wa: "Hola NB, quiero consultar por el tratamiento láser para onicomicosis" },
-    { img: "img/facial.webp", w: 960, h: 1200, alt: "Tratamiento facial en gabinete",
+    { img: "img/facial-2.webp", w: 960, h: 1200, alt: "Tratamiento facial en gabinete",
       titulo: "Crioradiofrecuencia facial y corporal",
       texto: "Frío y calor que reactivan las fibras de colágeno y elastina: mejora arrugas finas, flacidez y celulitis en rostro, cuello, escote y cuerpo.",
       precio: "Facial $30.000 · Corporal 2 zonas $30.000 · Rostro + 2 zonas $50.000", servicio: "Crioradiofrecuencia",
