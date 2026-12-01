@@ -426,3 +426,20 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 
 .cat__note{margin-top:24px;font-size:var(--t-small);color:var(--muted)}
+
+/* ---------- navidad: gift cards ---------- */
+.gifts{margin-top:var(--gap);padding:var(--gap) var(--m);background:var(--ground-2)}
+.gifts__head{display:grid;grid-template-columns:repeat(12,1fr);align-items:end;gap:24px;margin-bottom:56px}
+.gifts__head h2{grid-column:1 / 7;font-size:var(--t-h2)}
+.gifts__head p{grid-column:8 / 13;color:var(--muted)}
+.gifts__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gift{display:flex;flex-direction:column;gap:14px;padding:32px 28px;background:var(--ground);border-radius:var(--r-pic)}
+.gift__tag{font:600 15px/1 var(--sans);color:var(--rose-deep)}
+.gift h3{font:500 clamp(28px,2.3vw,34px)/1.05 var(--serif)}
+.gift__price{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:3px dotted var(--rose)}
+.gift__price s{font-size:var(--t-small);color:var(--muted)}
+.gift__price b{font:500 clamp(42px,3.6vw,56px)/1 var(--serif);color:var(--rose-deep)}
+.gift .btn{width:100%;margin-top:6px}
+@media (max-width:1200px){.gifts__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.gifts__head{display:block}.gifts__head p{margin-top:18px}}
+@media (max-width:600px){.gifts__grid{grid-template-columns:1fr}.gift{padding:28px 24px}}

@@ -15,7 +15,7 @@ var NB = {
     "Peeling químico o físico": "4b0af0a1-15b9-41a8-9a39-4e25c00e04ab",
     "Hollywood peel": "9024a1d9-875b-4186-b30c-306b08b9f642",
     "Radiofrecuencia tripolar": "abed0df4-2098-4aae-93e2-6a2bb2676c17",
-    "Criorradiofrecuencia": "1b6cb9f8-b615-428d-bb1e-cf8a41323412",
+    "Crioradiofrecuencia": "1b6cb9f8-b615-428d-bb1e-cf8a41323412",
     "Microneedling con Dermapen": "93bf689d-9de4-4ffe-b5dc-410bc93bf4a4",
     "Exosomas con PDRN": "36957be9-bfdf-4fc8-94ad-1a7d889e6fa9",
     "BB Glow": "45790ba0-d47a-4d96-98f7-7a8589995d15",
@@ -24,8 +24,8 @@ var NB = {
     "Hilos reabsorbibles de colágeno": "10ddedb6-b0f4-4f6d-9dd2-d7f5f1714269",
     "Lifting facial japonés": "1130a32d-53fa-47ce-9a7b-a55ab4e9f7ba",
     "Liposonix 18D": "1c668a75-1aca-4bf6-af52-2316b066b5ad",
-    "HIMFU con criorradio": "fd19e6fa-c0b4-4be4-bd00-b1190e7d3204",
-    "Criorradiofrecuencia corporal": "a988c8b9-1a93-4df8-8178-9b7d96d9a45c",
+    "HIMFU con crioradio": "fd19e6fa-c0b4-4be4-bd00-b1190e7d3204",
+    "Crioradiofrecuencia corporal": "a988c8b9-1a93-4df8-8178-9b7d96d9a45c",
     "Plasma rico en plaquetas corporal": "79154a1a-6bba-4ed7-be68-6809dcabe54d",
     "Láser cuerpo completo": "015d512d-2059-4562-a682-d242b7851d1c",
     "Láser por zonas": "696fc4c9-1338-4fc0-9742-34091105f7d5",
@@ -62,10 +62,10 @@ var NB = {
       precio: "$30.000", servicio: "Láser para onicomicosis",
       wa: "Hola NB, quiero consultar por el tratamiento láser para onicomicosis" },
     { img: "img/facial.webp", w: 960, h: 1200, alt: "Tratamiento facial en gabinete",
-      titulo: "Criorradiofrecuencia facial y corporal",
+      titulo: "Crioradiofrecuencia facial y corporal",
       texto: "Frío y calor que reactivan las fibras de colágeno y elastina: mejora arrugas finas, flacidez y celulitis en rostro, cuello, escote y cuerpo.",
-      precio: "Facial $30.000 · Corporal 2 zonas $30.000 · Rostro + 2 zonas $50.000", servicio: "Criorradiofrecuencia",
-      wa: "Hola NB, quiero consultar por la criorradiofrecuencia" }
+      precio: "Facial $30.000 · Corporal 2 zonas $30.000 · Rostro + 2 zonas $50.000", servicio: "Crioradiofrecuencia",
+      wa: "Hola NB, quiero consultar por la crioradiofrecuencia" }
   ]
 };
 
