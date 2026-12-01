@@ -11,8 +11,8 @@ var NB = {
     "Plasma rico en plaquetas capilar": "a5b25235-ab6e-47b6-be54-ce779782fd8e",
     "Tratamiento capilar con exosomas": "8cd14106-98fc-465a-bea4-4c19062cac80",
     "Limpieza facial profunda": "4de55eb6-6b28-4b49-bdd6-eb27e6c625b3",
-    "Hidratación": "41208f4d-8325-47cb-87ed-2a493c90dd4a",
-    "Peeling": "4b0af0a1-15b9-41a8-9a39-4e25c00e04ab",
+    "Full face con dermaplaning": "41208f4d-8325-47cb-87ed-2a493c90dd4a",
+    "Peeling químico o físico": "4b0af0a1-15b9-41a8-9a39-4e25c00e04ab",
     "Hollywood peel": "9024a1d9-875b-4186-b30c-306b08b9f642",
     "Radiofrecuencia tripolar": "abed0df4-2098-4aae-93e2-6a2bb2676c17",
     "Criorradiofrecuencia": "1b6cb9f8-b615-428d-bb1e-cf8a41323412",
@@ -24,17 +24,18 @@ var NB = {
     "Hilos reabsorbibles de colágeno": "10ddedb6-b0f4-4f6d-9dd2-d7f5f1714269",
     "Lifting facial japonés": "1130a32d-53fa-47ce-9a7b-a55ab4e9f7ba",
     "Liposonix 18D": "1c668a75-1aca-4bf6-af52-2316b066b5ad",
-    "HIFU con criorradio": "fd19e6fa-c0b4-4be4-bd00-b1190e7d3204",
+    "HIMFU con criorradio": "fd19e6fa-c0b4-4be4-bd00-b1190e7d3204",
     "Criorradiofrecuencia corporal": "a988c8b9-1a93-4df8-8178-9b7d96d9a45c",
     "Plasma rico en plaquetas corporal": "79154a1a-6bba-4ed7-be68-6809dcabe54d",
     "Láser cuerpo completo": "015d512d-2059-4562-a682-d242b7851d1c",
     "Láser por zonas": "696fc4c9-1338-4fc0-9742-34091105f7d5",
     "Tradicional con cera": "115e5667-8b35-441b-af34-54a7f6d618a6",
     "Lifting de pestañas": "e94f5df1-db34-46fb-8f5d-c2b7fcb2d6d8",
-    "Color de pestañas": "f22f3aee-0b7d-4856-b892-db20f31ab370",
+    "Lifting + color de pestañas": "f22f3aee-0b7d-4856-b892-db20f31ab370",
     "Perfilado de cejas": "e368d0f2-5ec1-4bac-bf97-a523fe360c40",
     "Laminado de cejas": "cafedec3-6b2c-428a-b65a-958735420b6a",
     "Henna": "a74ab3ec-17ea-41e2-8043-c88b57164817",
+    "Promo laminado, perfilado y henna": "f0408c5e-c1e7-4310-8226-24e0cf2fda8a",
     "Podología": "147b2272-1888-46b3-8cdc-dc3f1c0706a2",
     "Láser para onicomicosis": "86fe6087-7dc9-46e6-ac71-6ef0469a3202"
   },
@@ -42,6 +43,8 @@ var NB = {
   resenaGoogle: "https://www.google.com/maps/search/?api=1&query=NB+Belleza+San+Mart%C3%ADn",
   // 0 domingo … 6 sábado · [abre, cierra] en horas
   horarios: { 0: null, 1: [9, 16], 2: [9, 19], 3: [9, 16], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
+  // Días especiales (mes-día): [abre, cierra] o null si está cerrado. Pisan el horario de la semana.
+  especiales: { "12-24": [9, 15], "12-25": null, "12-31": null, "01-01": null },
   destacados: [
     { img: "img/plasma.webp", w: 960, h: 1200, alt: "Tratamiento facial con equipo profesional",
       titulo: "Plasma rico en plaquetas",
@@ -50,14 +53,19 @@ var NB = {
       wa: "Hola NB, quiero consultar por el plasma rico en plaquetas" },
     { img: "img/liposonix-masaje.webp", w: 960, h: 1200, alt: "Tratamiento corporal sobre camilla",
       titulo: "Liposonix 18D",
-      texto: "Trabaja sobre la grasa localizada y reduce centímetros desde la primera sesión, sin cirugía ni tiempo de recuperación. La evaluación es sin cargo.",
+      texto: "Trabaja sobre la grasa localizada y reduce centímetros desde la primera sesión, sin cirugía ni tiempo de recuperación. La evaluación es sin cargo. Próxima jornada: sábado 12 de diciembre.",
       precio: "Desde $50.000", servicio: "Liposonix 18D",
       wa: "Hola NB, quiero consultar por Liposonix 18D" },
     { img: "img/podologia.webp", w: 960, h: 1200, alt: "Atención podológica del pie",
       titulo: "Láser para onicomicosis",
       texto: "Tratamiento láser para los hongos en las uñas de los pies, hecho por una podóloga con título.",
-      precio: "Consultá el valor por WhatsApp", servicio: "Láser para onicomicosis",
-      wa: "Hola NB, quiero consultar por el tratamiento láser para onicomicosis" }
+      precio: "$30.000", servicio: "Láser para onicomicosis",
+      wa: "Hola NB, quiero consultar por el tratamiento láser para onicomicosis" },
+    { img: "img/facial.webp", w: 960, h: 1200, alt: "Tratamiento facial en gabinete",
+      titulo: "Criorradiofrecuencia facial y corporal",
+      texto: "Frío y calor que reactivan las fibras de colágeno y elastina: mejora arrugas finas, flacidez y celulitis en rostro, cuello, escote y cuerpo.",
+      precio: "Facial $30.000 · Corporal 2 zonas $30.000 · Rostro + 2 zonas $50.000", servicio: "Criorradiofrecuencia",
+      wa: "Hola NB, quiero consultar por la criorradiofrecuencia" }
   ]
 };
 
@@ -125,21 +133,23 @@ var NB = {
   }
 
   /* ¿Abierto ahora? (hora de Buenos Aires) --------------------------- */
-  function nowBA() {
+  function nowBA(when) {
+    var at = when || new Date();
     try {
-      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+      var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", weekday: "short", month: "2-digit", day: "2-digit", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(at);
       var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
       var d = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
-      return { day: d, h: parseInt(o.hour, 10) + parseInt(o.minute, 10) / 60 };
-    } catch (e) { var n = new Date(); return { day: n.getDay(), h: n.getHours() + n.getMinutes() / 60 }; }
+      return { day: d, key: o.month + "-" + o.day, h: parseInt(o.hour, 10) + parseInt(o.minute, 10) / 60 };
+    } catch (e) { var n = at; return { day: n.getDay(), key: ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2), h: n.getHours() + n.getMinutes() / 60 }; }
   }
+  function hoursOf(t) { return NB.especiales && NB.especiales.hasOwnProperty(t.key) ? NB.especiales[t.key] : NB.horarios[t.day]; }
   var DAYS = ["el domingo", "el lunes", "el martes", "el miércoles", "el jueves", "el viernes", "el sábado"];
   function status() {
-    var t = nowBA(), today = NB.horarios[t.day];
+    var t = nowBA(), today = hoursOf(t);
     if (today && t.h >= today[0] && t.h < today[1]) return { open: true, text: "Abierto ahora, hasta las " + today[1] + " h" };
     if (today && t.h < today[0]) return { open: false, text: "Cerrado ahora. Abrimos hoy a las " + today[0] + " h" };
     for (var i = 1; i <= 7; i++) {
-      var d = (t.day + i) % 7, hs = NB.horarios[d];
+      var nt = nowBA(new Date(Date.now() + i * 864e5)), d = nt.day, hs = hoursOf(nt);
       if (hs) return { open: false, text: "Cerrado ahora. Abrimos " + (i === 1 ? "mañana" : DAYS[d]) + " a las " + hs[0] + " h" };
     }
     return { open: false, text: "Escribinos por WhatsApp" };

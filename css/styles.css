@@ -424,3 +424,5 @@ ul,ol{margin:0;padding:0;list-style:none}
   .wa{height:58px}
   .wa svg{width:58px;height:58px;padding:14px}
 }
+
+.cat__note{margin-top:24px;font-size:var(--t-small);color:var(--muted)}
