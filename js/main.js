@@ -61,11 +61,11 @@ var NB = {
       texto: "Tratamiento láser para los hongos en las uñas de los pies, hecho por una podóloga con título.",
       precio: "$30.000", servicio: "Láser para onicomicosis",
       wa: "Hola NB, quiero consultar por el tratamiento láser para onicomicosis" },
-    { img: "img/facial-2.webp", w: 960, h: 1200, alt: "Tratamiento facial en gabinete",
-      titulo: "Crioradiofrecuencia facial y corporal",
-      texto: "Frío y calor que reactivan las fibras de colágeno y elastina: mejora arrugas finas, flacidez y celulitis en rostro, cuello, escote y cuerpo.",
-      precio: "Facial $30.000 · Corporal 2 zonas $30.000 · Rostro + 2 zonas $50.000", servicio: "Crioradiofrecuencia",
-      wa: "Hola NB, quiero consultar por la crioradiofrecuencia" }
+    { img: "img/corporal.webp", w: 960, h: 1200, alt: "Tratamiento corporal en gabinete",
+      titulo: "Crioradiofrecuencia corporal",
+      texto: "Frío y calor que reactivan el colágeno: mejora la celulitis, la flacidez y la adiposidad localizada. Cada zona lleva unos 20 minutos. Próxima jornada: miércoles 9 de diciembre.",
+      precio: "1 zona $18.000 · 2 zonas $35.000", servicio: "Crioradiofrecuencia corporal",
+      wa: "Hola NB, quiero un turno para la jornada de crioradiofrecuencia corporal del miércoles 9/12" }
   ]
 };
 
